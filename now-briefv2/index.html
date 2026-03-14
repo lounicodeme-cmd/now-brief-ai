@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Now Brief IA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Dashboard quotidien type Now Brief avec IA qui lit le brief, météo, agenda, heure et marchés financiers."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark">NB</span>
+          <div class="brand-text">
+            <span class="brand-title">Now Brief IA</span>
+            <span class="brand-subtitle">Votre briefing quotidien intelligent</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-clock">
+            <span id="header-time"></span>
+            <span id="header-date"></span>
+          </div>
+          <div class="header-actions">
+            <button id="read-brief-btn" class="primary-btn">
+              Lire le brief avec l’IA
+            </button>
+            <button id="stop-brief-btn" class="secondary-btn">
+              Stop
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="panel panel-brief">
+          <div class="panel-header">
+            <h2>Brief du jour</h2>
+            <span id="brief-date-tag" class="pill"></span>
+          </div>
+          <textarea
+            id="brief-text"
+            class="brief-text"
+            spellcheck="false"
+          >Choses à faire ce jour :
+- </textarea>
+          <div class="panel-footer">
+            <span class="hint">Astuce&nbsp;: personnalisez le texte, puis cliquez sur «&nbsp;Lire le brief avec l’IA&nbsp;».</span>
+          </div>
+        </section>
+
+        <section class="panel panel-now">
+          <div class="panel-header">
+            <h2>Maintenant</h2>
+          </div>
+          <div class="now-grid">
+            <div class="now-block">
+              <span class="now-label">Heure</span>
+              <span id="now-time" class="now-value"></span>
+            </div>
+            <div class="now-block">
+              <span class="now-label">Date</span>
+              <span id="now-date" class="now-value"></span>
+            </div>
+            <div class="now-block">
+              <span class="now-label">Jour de la semaine</span>
+              <span id="now-weekday" class="now-value"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel-weather">
+          <div class="panel-header">
+            <h2>Météo</h2>
+            <button id="refresh-weather-btn" class="icon-btn" title="Actualiser la météo">
+              ⟳
+            </button>
+          </div>
+          <div id="weather-status" class="panel-status">Récupération de la météo…</div>
+          <div class="weather-main">
+            <div class="weather-temp">
+              <span id="weather-temp-value">--</span>
+              <span class="weather-unit">°C</span>
+            </div>
+            <div class="weather-details">
+              <div>
+                <span class="weather-label">Condition</span>
+                <span id="weather-desc" class="weather-value">—</span>
+              </div>
+              <div>
+                <span class="weather-label">Vent</span>
+                <span id="weather-wind" class="weather-value">—</span>
+              </div>
+              <div>
+                <span class="weather-label">Ville (approx.)</span>
+                <span id="weather-location" class="weather-value">Basé sur votre position</span>
+              </div>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <span class="hint">La météo est basée sur votre position approximative (via le navigateur).</span>
+          </div>
+        </section>
+
+        <section class="panel panel-agenda">
+          <div class="panel-header">
+            <h2>Agenda du jour</h2>
+          </div>
+          <form id="agenda-form" class="agenda-form">
+            <select id="agenda-day" class="input" aria-label="Jour">
+              <option value="">Jour</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+              <option value="15">15</option>
+              <option value="16">16</option>
+              <option value="17">17</option>
+              <option value="18">18</option>
+              <option value="19">19</option>
+              <option value="20">20</option>
+              <option value="21">21</option>
+              <option value="22">22</option>
+              <option value="23">23</option>
+              <option value="24">24</option>
+              <option value="25">25</option>
+              <option value="26">26</option>
+              <option value="27">27</option>
+              <option value="28">28</option>
+              <option value="29">29</option>
+              <option value="30">30</option>
+              <option value="31">31</option>
+            </select>
+            <select id="agenda-month" class="input" aria-label="Mois">
+              <option value="">Mois</option>
+              <option value="1">Janvier</option>
+              <option value="2">Février</option>
+              <option value="3">Mars</option>
+              <option value="4">Avril</option>
+              <option value="5">Mai</option>
+              <option value="6">Juin</option>
+              <option value="7">Juillet</option>
+              <option value="8">Août</option>
+              <option value="9">Septembre</option>
+              <option value="10">Octobre</option>
+              <option value="11">Novembre</option>
+              <option value="12">Décembre</option>
+            </select>
+            <input
+              id="agenda-time"
+              type="time"
+              class="input"
+              aria-label="Heure"
+            />
+            <input
+              id="agenda-text"
+              type="text"
+              class="input"
+              placeholder="Réunion équipes, point projet, deadline…"
+              aria-label="Intitulé de l’événement"
+            />
+            <button type="submit" class="primary-btn">Ajouter</button>
+          </form>
+          <ul id="agenda-list" class="agenda-list">
+            <!-- Éléments ajoutés dynamiquement -->
+          </ul>
+          <div class="panel-footer">
+            <span class="hint">Les éléments de l’agenda sont sauvegardés localement dans ce navigateur.</span>
+          </div>
+        </section>
+
+        <section class="panel panel-news">
+          <div class="panel-header">
+            <h2>Actualités avancées</h2>
+            <span class="pill pill-soft" id="news-last-update">Dernière mise à jour&nbsp;: —</span>
+          </div>
+          <div id="news-status" class="panel-status">Chargement des actualités…</div>
+          <div class="news-list" id="news-list">
+            <!-- Actualités injectées dynamiquement -->
+          </div>
+          <div class="panel-footer">
+            <span class="hint">
+              Flux d’actualités en mode démo. Branchez votre propre API (actualité business, tech, interne) dans
+              <code>script.js</code>.
+            </span>
+          </div>
+        </section>
+
+        <section class="panel panel-markets">
+          <div class="panel-header">
+            <h2>Marchés financiers</h2>
+            <span class="pill pill-soft" id="markets-last-update">Dernière mise à jour&nbsp;: —</span>
+          </div>
+          <div id="markets-status" class="panel-status">Chargement des données…</div>
+          <div class="markets-table-wrapper">
+            <table class="markets-table">
+              <thead>
+                <tr>
+                  <th>Indice / Actif</th>
+                  <th>Dernier</th>
+                  <th>Variation</th>
+                </tr>
+              </thead>
+              <tbody id="markets-body">
+                <!-- Lignes injectées par JS -->
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-footer">
+            <span class="hint">Données d’exemple côté client. Branchez vos propres APIs marchés si besoin.</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Now Brief IA — demo locale. Aucune donnée n’est envoyée côté serveur.</span>
+      </footer>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
